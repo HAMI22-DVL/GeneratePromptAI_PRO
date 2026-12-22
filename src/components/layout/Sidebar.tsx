@@ -3,7 +3,22 @@ import { Link, useLocation } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { cn } from '../../utils/cn';
 import { NavigationItem } from '../../store';
-import { LucideIcon } from 'lucide-react';
+import {
+  LayoutDashboard,
+  Sparkles,
+  GitBranch,
+  Cpu,
+  Library,
+  History,
+  GitCompare,
+  FlaskConical,
+  Puzzle,
+  Download,
+  Key,
+  Settings,
+  Activity,
+  LucideIcon,
+} from 'lucide-react';
 
 interface SidebarProps {
   isOpen: boolean;
@@ -13,7 +28,40 @@ interface SidebarProps {
   items: NavigationItem[];
 }
 
-const icons: Record<string, LucideIcon> = {};
+type NavigationIconKey =
+  | 'LayoutDashboard'
+  | 'Sparkles'
+  | 'GitBranch'
+  | 'Cpu'
+  | 'Library'
+  | 'History'
+  | 'GitCompare'
+  | 'FlaskConical'
+  | 'Puzzle'
+  | 'Download'
+  | 'Key'
+  | 'Settings'
+  | 'Activity';
+
+const iconMap: Record<NavigationIconKey, LucideIcon> = {
+  LayoutDashboard,
+  Sparkles,
+  GitBranch,
+  Cpu,
+  Library,
+  History,
+  GitCompare,
+  FlaskConical,
+  Puzzle,
+  Download,
+  Key,
+  Settings,
+  Activity,
+};
+
+function resolveIcon(iconName: string): LucideIcon {
+  return iconMap[iconName as NavigationIconKey] ?? LayoutDashboard;
+}
 
 export function Sidebar({ isOpen, isCollapsed, activeView, onNavigate, items }: SidebarProps) {
   const { t, i18n } = useTranslation();
@@ -57,7 +105,7 @@ export function Sidebar({ isOpen, isCollapsed, activeView, onNavigate, items }: 
       <nav className="flex-1 overflow-y-auto px-3 py-4 space-y-1" aria-label="Main navigation">
         {items.map((item) => {
           const isActive = location.pathname === item.path || location.pathname.startsWith(item.path + '/');
-          const IconComponent = icons[item.icon] || React.Fragment;
+          const IconComponent = resolveIcon(item.icon);
 
           return (
             <Link

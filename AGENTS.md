@@ -1,10 +1,9 @@
-# تعليمات المشروع التلقائية (Workflow Rules)
+# Project Agent Rules — GeneratePromptAI_PRO
 
-أنا مبتدئ أتعلم البرمجة وأبني برامج قوية للويندوز. التزم دائماً بالقواعد والمهارات التالية تلقائياً:
-- قبل أي تعديل كبير: طبّق **learn-codebase** ثم **writing-plans** وانتظر موافقتي.
-- عند تصميم البنية: التزم بـ **codebase-design** (فصل الواجهة عن الخدمات).
-- عند وجود خطأ: طبّق **systematic-debugging**.
-- قبل الإنهاء: طبّق **verification-before-completion** و**code-review**.
-- عند التعامل مع شبكة/API محلي (Ollama على 127.0.0.1:37222 أو FreeLLMAPI على 127.0.0.1:31415): طبّق **security-audit**.
-- قبل الإصدار النهائي: طبّق **qa-review** و**build-and-release**.
-- لحماية Git: التزم بـ **git-guardrails-claude-code**.
+- Primary stack: Vite/TypeScript frontend + Rust/Tauri shell (MSVC link.exe), RTL Arabic support.
+- Active skills paths: C:\Users\AHMED220\.agents\skills and C:\Users\AHMED220\.claude\skills.
+- Default skill pipeline:
+  1. ai-data-engineering & ai-safety-policy (check backups/quarantine, no secret leaks, 127.0.0.1 exclusions).
+  2. ai-agent-delegation & ai-domain-judgment (scoped edits, preserve RTL & Tauri IPC contracts).
+  3. ai-output-verification (verify npm run build, npm run tauri -- build, and bundle artifacts).
+- Always report exact file paths, sizes, and exit codes. Never touch D:\TempSkills\t3-backup-* or t3-sqlite-quarantine-*.

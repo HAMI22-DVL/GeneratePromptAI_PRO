@@ -14,8 +14,6 @@ export default defineConfig({
       '@utils': path.resolve(__dirname, './src/utils'),
       '@types': path.resolve(__dirname, './src/types'),
       '@i18n': path.resolve(__dirname, './src/i18n'),
-      '@engine': path.resolve(__dirname, './src/engine'),
-      '@db': path.resolve(__dirname, './src/db'),
     },
   },
   server: {
@@ -31,7 +29,6 @@ export default defineConfig({
           vendor: ['react', 'react-dom', 'react-router-dom'],
           i18n: ['i18next', 'react-i18next', 'i18next-browser-languagedetector'],
           ui: ['lucide-react', 'clsx', 'tailwind-merge'],
-          db: ['better-sqlite3'],
           export: ['jspdf', 'html2canvas', 'file-saver', 'marked', 'dompurify'],
         },
       },
