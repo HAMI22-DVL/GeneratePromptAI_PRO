@@ -51,7 +51,7 @@ function App() {
         } ${isRTL ? 'mr-64' : 'ml-64'} ${isRTL && sidebarCollapsed ? 'mr-16' : ''}`}
       >
         <Header />
-        <main className="p-6 pt-20 min-h-screen">
+        <main className="p-6 pt-20 min-h-screen" dir={isRTL ? 'rtl' : 'ltr'}>
           <Suspense fallback={<LoadingSpinner size="lg" />}>
             <Routes>
               <Route path="/dashboard" element={<Dashboard />} />
