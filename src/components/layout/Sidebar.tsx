@@ -143,7 +143,7 @@ export function Sidebar({ isOpen, isCollapsed, activeView, onNavigate, items }: 
           </div>
         )}
         <div className="mt-2 text-xs text-text-muted text-center px-2">
-          v1.0.0
+          v0.1.1
         </div>
       </div>
     </aside>

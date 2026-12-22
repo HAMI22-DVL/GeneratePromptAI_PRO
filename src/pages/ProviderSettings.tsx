@@ -17,7 +17,8 @@ export interface ProviderConfig {
 const STORAGE_KEY = 'generatepromptai_providers';
 
 export function ProviderSettings() {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
+  const isRTL = i18n.language === 'ar';
   const [providers, setProviders] = useState<ProviderConfig[]>([]);
   const [showForm, setShowForm] = useState(false);
   const [testStatus, setTestStatus] = useState<Record<string, { ok: boolean; msg: string }>>({});
@@ -99,7 +100,7 @@ export function ProviderSettings() {
   };
 
   return (
-    <div className="space-y-6 text-start">
+    <div className="space-y-6" dir={isRTL ? 'rtl' : 'ltr'}>
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div>
           <h1 className="text-3xl font-bold text-text-primary">{t('providerSettings.title')}</h1>
