@@ -3,3 +3,7 @@ dist/
 .npm-cache/
 src-tauri/target/
 *.log
+.agents/
+.cargo/
+.claude/
+src-tauri/.cargo/
