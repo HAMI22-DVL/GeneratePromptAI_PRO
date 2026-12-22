@@ -100,11 +100,11 @@ export function ProviderSettings() {
   };
 
   return (
-    <div className="space-y-6" dir={isRTL ? 'rtl' : 'ltr'}>
-      <header className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 w-full min-w-0">
+    <div className="space-y-6 w-full" dir={isRTL ? 'rtl' : 'ltr'}>
+      <header className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 w-full">
         <div className="flex-1 min-w-0">
-          <h1 className="text-3xl sm:text-2xl font-bold text-text-primary break-words">{t('providerSettings.title')}</h1>
-          <p className="mt-1 text-text-secondary break-words">{t('providerSettings.subtitle')}</p>
+          <h1 className="text-3xl sm:text-2xl font-bold text-text-primary text-right break-words overflow-visible">{t('providerSettings.title')}</h1>
+          <p className="mt-1 text-text-secondary text-right break-words overflow-visible">{t('providerSettings.subtitle')}</p>
         </div>
         <div className="flex-shrink-0 sm:ml-4 mt-2 sm:mt-0">
           <Button leftIcon={<PlusIcon className="w-4 h-4" />} onClick={() => setShowForm((v) => !v)}>
