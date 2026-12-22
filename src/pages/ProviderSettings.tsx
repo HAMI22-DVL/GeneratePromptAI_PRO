@@ -101,10 +101,10 @@ export function ProviderSettings() {
 
   return (
     <div className="space-y-6" dir={isRTL ? 'rtl' : 'ltr'}>
-      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
-        <div>
-          <h1 className="text-3xl font-bold text-text-primary">{t('providerSettings.title')}</h1>
-          <p className="mt-1 text-text-secondary">{t('providerSettings.subtitle')}</p>
+      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 w-full overflow-hidden">
+        <div className="flex-1 min-w-0">
+          <h1 className="text-3xl sm:text-2xl font-bold text-text-primary truncate">{t('providerSettings.title')}</h1>
+          <p className="mt-1 text-text-secondary truncate">{t('providerSettings.subtitle')}</p>
         </div>
         <Button leftIcon={<PlusIcon className="w-4 h-4" />} onClick={() => setShowForm((v) => !v)}>
           {t('providerSettings.addProvider')}
