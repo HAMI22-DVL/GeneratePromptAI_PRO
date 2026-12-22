@@ -10,6 +10,7 @@ import { Badge } from '../components/ui/Badge';
 import { Dropdown } from '../components/ui/Dropdown';
 import { cn } from '../utils/cn';
 import { useHotkeys } from '../hooks/useHotkeys';
+import { PageHeader } from '../components/layout/PageHeader';
 
 interface RefinementAction {
   id: string;
@@ -447,19 +448,19 @@ export function PromptStudio() {
 
   return (
     <div className="space-y-6" dir={isRTL ? 'rtl' : 'ltr'}>
-      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
-        <div>
-          <h1 className="text-3xl font-bold text-text-primary">{t('promptStudio.title')}</h1>
-          <p className="mt-1 text-text-secondary">{t('promptStudio.subtitle')}</p>
-        </div>
-        <div className="flex items-center gap-2">
-          <Badge variant={isProviderHealthy ? 'success' : 'warning'} className="flex items-center gap-1">
-            <span className={`w-2 h-2 rounded-full ${isProviderHealthy ? 'bg-green-400' : 'bg-yellow-400'}`} />
-            {t(`promptStudio.providerStatus.${isProviderHealthy ? 'connected' : 'degraded'}`)}
-          </Badge>
-          <span className="text-xs text-text-muted">{currentProvider.label}</span>
-        </div>
-      </div>
+      <PageHeader
+        title={t('promptStudio.title')}
+        subtitle={t('promptStudio.subtitle')}
+        action={
+          <div className="flex items-center gap-2">
+            <Badge variant={isProviderHealthy ? 'success' : 'warning'} className="flex items-center gap-1">
+              <span className={`w-2 h-2 rounded-full ${isProviderHealthy ? 'bg-green-400' : 'bg-yellow-400'}`} />
+              {t(`promptStudio.providerStatus.${isProviderHealthy ? 'connected' : 'degraded'}`)}
+            </Badge>
+            <span className="text-xs text-text-muted">{currentProvider.label}</span>
+          </div>
+        }
+      />
 
       <div className="grid gap-6 lg:grid-cols-2">
         <Card>

@@ -8,6 +8,7 @@ import { StatCard } from '../components/ui/StatCard';
 import { PromptCategories } from '../components/prompt/PromptCategories';
 import { RecentPrompts } from '../components/prompt/RecentPrompts';
 import { LucideIcon } from 'lucide-react';
+import { PageHeader } from '../components/layout/PageHeader';
 
 const quickActions = [
   { id: 'create', label: 'dashboard.createNewPrompt', icon: 'Plus', path: '/prompt-studio', color: 'accent' },
@@ -28,17 +29,17 @@ export function Dashboard() {
 
   return (
     <div className="space-y-6">
-      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
-        <div>
-          <h1 className="text-3xl font-bold text-text-primary">{t('dashboard.welcome')}</h1>
-          <p className="mt-1 text-text-secondary">{t('dashboard.subtitle')}</p>
-        </div>
-        <Link to="/prompt-studio">
-          <Button leftIcon={<Plus className="w-4 h-4" />}>
-            {t('dashboard.createNewPrompt')}
-          </Button>
-        </Link>
-      </div>
+      <PageHeader
+        title={t('dashboard.welcome')}
+        subtitle={t('dashboard.subtitle')}
+        action={
+          <Link to="/prompt-studio">
+            <Button leftIcon={<Plus className="w-4 h-4" />}>
+              {t('dashboard.createNewPrompt')}
+            </Button>
+          </Link>
+        }
+      />
 
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         {stats.map((stat) => (

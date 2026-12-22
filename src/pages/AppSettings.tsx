@@ -5,6 +5,7 @@ import { Card, CardContent, CardHeader, CardTitle } from '../components/ui/Card'
 import { Button } from '../components/ui/Button';
 import { Select } from '../components/ui/Select';
 import { Input } from '../components/ui/Input';
+import { PageHeader } from '../components/layout/PageHeader';
 
 export function AppSettings() {
   const { t } = useTranslation();
@@ -12,12 +13,10 @@ export function AppSettings() {
 
   return (
     <div className="space-y-6">
-      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
-        <div>
-          <h1 className="text-3xl font-bold text-text-primary">{t('appSettings.title')}</h1>
-          <p className="mt-1 text-text-secondary">{t('appSettings.subtitle')}</p>
-        </div>
-      </div>
+      <PageHeader
+        title={t('appSettings.title')}
+        subtitle={t('appSettings.subtitle')}
+      />
 
       <div className="grid gap-6 lg:grid-cols-2">
         <Card>

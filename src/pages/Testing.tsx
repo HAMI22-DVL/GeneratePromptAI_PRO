@@ -5,6 +5,7 @@ import { Button } from '../components/ui/Button';
 import { Input } from '../components/ui/Input';
 import { Select } from '../components/ui/Select';
 import { usePromptStore } from '../store';
+import { PageHeader } from '../components/layout/PageHeader';
 
 export function Testing() {
   const { t } = useTranslation();
@@ -70,12 +71,10 @@ export function Testing() {
 
   return (
     <div className="space-y-6">
-      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
-        <div>
-          <h1 className="text-3xl font-bold text-text-primary">{t('testing.title')}</h1>
-          <p className="mt-1 text-text-secondary">{t('testing.subtitle')}</p>
-        </div>
-      </div>
+      <PageHeader
+        title={t('testing.title')}
+        subtitle={t('testing.subtitle')}
+      />
 
       <Card>
         <CardHeader>

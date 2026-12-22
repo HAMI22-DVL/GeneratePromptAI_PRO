@@ -2,19 +2,18 @@ import React from 'react';
 import { useTranslation } from 'react-i18next';
 import { Card, CardContent, CardHeader, CardTitle } from '../components/ui/Card';
 import { Button } from '../components/ui/Button';
+import { PageHeader } from '../components/layout/PageHeader';
 
 export function TemplatesLibrary() {
   const { t } = useTranslation();
 
   return (
     <div className="space-y-6">
-      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
-        <div>
-          <h1 className="text-3xl font-bold text-text-primary">{t('templatesLibrary.title')}</h1>
-          <p className="mt-1 text-text-secondary">{t('templatesLibrary.subtitle')}</p>
-        </div>
-        <Button leftIcon={<PlusIcon />}>{t('templatesLibrary.createTemplate')}</Button>
-      </div>
+      <PageHeader
+        title={t('templatesLibrary.title')}
+        subtitle={t('templatesLibrary.subtitle')}
+        action={<Button leftIcon={<PlusIcon />}>{t('templatesLibrary.createTemplate')}</Button>}
+      />
 
       <Card>
         <CardHeader>
