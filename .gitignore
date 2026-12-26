@@ -10,3 +10,4 @@ src-tauri/.cargo/
 
 # Build artifacts
 dist_pkg/
+*CargoCache*/
