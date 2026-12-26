@@ -14,19 +14,19 @@ export function PageHeader({ title, subtitle, action, className }: PageHeaderPro
   const isRTL = i18n.language === 'ar';
 
   return (
-    <header
+    <div
       className={cn(
-        'flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 w-full',
+        'w-full min-w-0 flex items-start justify-between gap-4 overflow-visible',
         className
       )}
       dir={isRTL ? 'rtl' : 'ltr'}
     >
-      <div className="flex-1 min-w-0">
-        <h1 className="text-3xl sm:text-2xl font-bold text-text-primary text-right break-words overflow-visible">
+      <div className="min-w-0 flex-1 text-right overflow-visible [unicode-bidi:isolate]">
+        <h1 className="text-3xl sm:text-2xl font-bold text-text-primary break-words overflow-visible">
           {title}
         </h1>
         {subtitle && (
-          <p className="mt-1 text-text-secondary text-right break-words overflow-visible">
+          <p className="mt-1 text-text-secondary break-words overflow-visible">
             {subtitle}
           </p>
         )}
@@ -36,6 +36,6 @@ export function PageHeader({ title, subtitle, action, className }: PageHeaderPro
           {action}
         </div>
       )}
-    </header>
+    </div>
   );
 }
