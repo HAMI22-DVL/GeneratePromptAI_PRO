@@ -7,3 +7,6 @@ src-tauri/target/
 .cargo/
 .claude/
 src-tauri/.cargo/
+
+# Build artifacts
+dist_pkg/
